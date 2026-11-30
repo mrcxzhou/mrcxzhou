@@ -28,8 +28,8 @@ jobs:
           # is stable within the day but different every day.
           morning_target = 480 + int(hashlib.sha256((today + ":morning").encode()).hexdigest(), 16) % 240
           afternoon_target = 840 + int(hashlib.sha256((today + ":afternoon").encode()).hexdigest(), 16) % 240
-          # Deep green: 5 commits per slot, 10 per day.
-          PER_SLOT = 5
+          # Deep green: 7 commits per slot, 14 per day.
+          PER_SLOT = 7
           morning_count = afternoon_count = 0
           try:
               with open("daily-activity.md", encoding="utf-8") as f:
@@ -79,8 +79,8 @@ jobs:
               git pull --rebase
               COUNT=$(grep -c "^- $TODAY .*($SLOT)" daily-activity.md 2>/dev/null || true)
               COUNT=${COUNT:-0}
-              if [ "$COUNT" -ge 5 ]; then
-                echo "$SLOT already at 5 today, stopping."
+              if [ "$COUNT" -ge 7 ]; then
+                echo "$SLOT already at 7 today, stopping."
                 break
               fi
               NOW=$(TZ=America/New_York date '+%Y-%m-%d %H:%M EST')
