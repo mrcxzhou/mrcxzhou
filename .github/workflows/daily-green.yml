@@ -47,9 +47,9 @@ jobs:
           review = now_min >= 1260  # 21:00 ET fallback review
           morning_due = 0
           afternoon_due = 0
-          if (480 <= now_min <= 720 and now_min >= morning_target) or review:
+          if (480 <= now_min <= 750 and now_min >= morning_target) or review:
               morning_due = max(0, PER_SLOT - morning_count)
-          if (840 <= now_min <= 1080 and now_min >= afternoon_target) or review:
+          if (840 <= now_min <= 1110 and now_min >= afternoon_target) or review:
               afternoon_due = max(0, PER_SLOT - afternoon_count)
           print(f"today={today} now_min={now_min} morning_target={morning_target} afternoon_target={afternoon_target} morning_count={morning_count} afternoon_count={afternoon_count} morning_due={morning_due} afternoon_due={afternoon_due}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
