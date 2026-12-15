@@ -1,0 +1,28 @@
+name: Backfill 2026-12-14
+on: workflow_dispatch
+jobs:
+  backfill:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "mrcxzhou"
+          git config user.email "mr.zhouchuanxiong@gmail.com"
+          git fetch origin main --depth=1
+          git checkout -B main origin/main
+          for SLOT in morning afternoon; do
+            if [ "$SLOT" = "morning" ]; then BASE="2026-12-14T10:27:00-05:00"; TIME="10:27"; else BASE="2026-12-14T17:14:00-05:00"; TIME="17:14"; fi
+            i=1
+            while [ "$i" -le 7 ]; do
+              COUNT=$(grep -c "^- 2026-12-14 .*($SLOT)" daily-activity.md 2>/dev/null || true)
+              COUNT=${COUNT:-0}
+              if [ "$COUNT" -ge 7 ]; then break; fi
+              echo "- 2026-12-14 $TIME EST daily activity ($SLOT) #$((COUNT+1))" >> daily-activity.md
+              git add daily-activity.md
+              GIT_AUTHOR_DATE="$BASE" GIT_COMMITTER_DATE="$BASE" git commit -m "chore: daily activity 2026-12-14 ($SLOT) #$((COUNT+1))"
+              git push
+              i=$((i+1))
+            done
+          done
